@@ -110,8 +110,15 @@ function createProductCard(product) {
 
   const content = makeElement("div", "product-card-content");
   const art = makeElement("div", `product-art product-art--${product.category.toLowerCase()}`);
-  art.setAttribute("aria-hidden", "true");
-  art.append(makeCategoryIcon(product.category));
+  const image = makeElement("img", "product-image");
+  image.src = product.image;
+  image.alt = product.name;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    art.replaceChildren(makeCategoryIcon(product.category));
+  }, { once: true });
+  art.append(image);
 
   const details = makeElement("div", "product-details");
   details.append(
