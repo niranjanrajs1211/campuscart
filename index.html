@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FAF7F2">
+    <title>CampusCart — Everyday essentials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shop-container">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="CampusCart home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 8.5h14l1 12H4l1-12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>CampusCart</span>
+        </a>
+        <button class="header-cart-button" id="cart-button" type="button" aria-label="Shopping cart with 0 items" aria-controls="cart-panel" aria-expanded="false">
+          <svg class="header-cart-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 8.5h14l1 12H4l1-12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge" id="cart-count" aria-live="polite" aria-atomic="true" hidden>0</span>
+        </button>
+      </header>
+      <button class="cart-drawer-backdrop" id="cart-drawer-backdrop" type="button" aria-label="Close cart backdrop" tabindex="-1" hidden></button>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title">Everyday essentials</h1>
+          <p>Simple picks for study, desk and daily life.</p>
+        </section>
+
+        <nav class="category-filters" aria-label="Product categories">
+          <button class="category-chip is-active" type="button" data-category="All" aria-pressed="true">All</button>
+          <button class="category-chip" type="button" data-category="Stationery" aria-pressed="false">Stationery</button>
+          <button class="category-chip" type="button" data-category="Tech" aria-pressed="false">Tech</button>
+          <button class="category-chip" type="button" data-category="Desk" aria-pressed="false">Desk</button>
+          <button class="category-chip" type="button" data-category="Lifestyle" aria-pressed="false">Lifestyle</button>
+        </nav>
+
+        <div class="shop-layout">
+          <section class="catalogue" aria-label="Product catalogue">
+            <div class="product-grid" id="product-grid"></div>
+          </section>
+
+          <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+            <div class="cart-heading">
+              <h2 id="cart-title">Your cart</h2>
+              <span class="cart-item-count" id="cart-item-count" aria-live="polite">0 items</span>
+              <button class="cart-close-button" id="cart-close-button" type="button" aria-label="Close shopping cart" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="cart-empty-state" id="cart-empty-state">
+              <span class="empty-cart-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 8.5h14l1 12H4l1-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>Your cart is empty</h3>
+              <p>Add something from the shop to get started.</p>
+            </div>
+
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="cart-summary" id="cart-summary" hidden>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span class="money" id="cart-subtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery</span>
+                <span class="money" id="cart-delivery">₹0</span>
+              </div>
+              <p class="delivery-note">Free delivery on orders of ₹500 and above</p>
+              <div class="summary-total">
+                <span>Total</span>
+                <span class="money" id="cart-total">₹0</span>
+              </div>
+            </div>
+
+            <button class="checkout-button" id="checkout-button" type="button" aria-disabled="true">Checkout</button>
+          </aside>
+        </div>
+        <p class="demo-message" id="demo-message" role="status" aria-live="polite" hidden></p>
+      </main>
+    </div>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="dialog-heading">
+        <h2 id="checkout-title">Order preview</h2>
+        <button class="icon-button" id="close-dialog" type="button" aria-label="Close order preview">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="demo-banner" role="note">Demo only. No payment is taken and no card details are needed.</p>
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody id="preview-items"></tbody>
+      </table>
+      <div class="preview-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span class="money" id="preview-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span class="money" id="preview-delivery">₹0</span>
+        </div>
+        <p class="delivery-note">Free delivery on orders of ₹500 and above</p>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="money" id="preview-total">₹0</span>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="back-to-cart" type="button">Back to cart</button>
+        <button class="primary-button" id="confirm-demo-order" type="button">Confirm demo order</button>
+      </div>
+    </dialog>
+  </body>
+</html>
